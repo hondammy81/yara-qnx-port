@@ -1,0 +1,50 @@
+---> Mounting file systems
+Path=0 - Intel 82371SB
+ target=0 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+
+ target=1 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+
+Path=1 - Intel 82371SB
+ target=0 lun=0            CD-ROM(5) - QEMU     QEMU DVD-ROM     Rev: 2.5+
+---> Mounting file systems
+---> Starting Networking
+if_up: tries exhausted
+ifconfig: interface vtnet0 does not exist
+no valid interfaces found
+---> Starting sshd
+Memory fault (core dumped) 
+---> Starting misc
+
+To exit QEMU, type <ctrl>a x
+
+[?7hProcess count:21
+Startup completeecho SLICE3-READY
+SLICE3-READY
+# 
+# uname -a
+QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+# 
+# mount -t dos /dev/hd1 /transfer 2>&1; echo MOUNT_RC=$?
+MOUNT_RC=0
+# 
+# ls -l /transfer
+total 1032
+-rw-rw-rw-  1 root root     78 2026-12-02 02:23 hit.txt
+-rw-rw-rw-  1 root root     55 2026-12-02 02:23 miss.txt
+-rw-rw-rw-  1 root root    111 2026-12-02 02:23 proof.yar
+-rw-rw-rw-  1 root root 528712 2026-12-02 02:23 yara
+# 
+# cp /transfer/yara /data/yara && chmod +x /data/yara && cp /transfer/proof.yar /data/proof.yar && cp /transfer/hit.txt /data/hit.txt && cp /transfer/miss.txt /data/miss.txt && echo STAGE_OK
+STAGE_OK
+# 
+# cd /data
+# 
+# ./yara --version
+4.6.0
+# 
+# ./yara proof.yar hit.txt; echo SCAN_DONE
+QNXPortProof hit.txt
+SCAN_DONE
+# 
+# ./yara proof.yar miss.txt; echo SCAN_DONE
+SCAN_DONE
+# 
