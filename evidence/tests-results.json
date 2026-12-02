@@ -1,0 +1,87 @@
+{
+  "test-alignment": {
+    "rc": 0,
+    "seconds": 0.1,
+    "status": "pass"
+  },
+  "test-api": {
+    "rc": 0,
+    "seconds": 22.4,
+    "status": "pass"
+  },
+  "test-arena": {
+    "rc": 0,
+    "seconds": 0.1,
+    "status": "pass"
+  },
+  "test-async": {
+    "rc": 0,
+    "seconds": 0.2,
+    "status": "pass"
+  },
+  "test-atoms": {
+    "rc": 0,
+    "seconds": 0.1,
+    "status": "pass"
+  },
+  "test-bitmask": {
+    "rc": 0,
+    "seconds": 0.0,
+    "status": "pass"
+  },
+  "test-dotnet": {
+    "rc": 0,
+    "seconds": 0.5,
+    "status": "pass"
+  },
+  "test-elf": {
+    "rc": 0,
+    "seconds": 0.9,
+    "status": "pass"
+  },
+  "test-exec": {
+    "rc": 0,
+    "seconds": 0.1,
+    "status": "pass"
+  },
+  "test-iterators": {
+    "rc": 0,
+    "seconds": 0.1,
+    "status": "pass"
+  },
+  "test-math": {
+    "rc": 0,
+    "seconds": 0.6,
+    "status": "pass"
+  },
+  "test-pe": {
+    "rc": 0,
+    "seconds": 2.0,
+    "status": "pass"
+  },
+  "test-re-split": {
+    "rc": 0,
+    "seconds": 0.1,
+    "status": "pass"
+  },
+  "test-rules": {
+    "rc": 0,
+    "seconds": 37.6,
+    "status": "pass"
+  },
+  "test-stack": {
+    "rc": 0,
+    "seconds": 0.0,
+    "status": "pass"
+  },
+  "test-string": {
+    "rc": 0,
+    "seconds": 0.2,
+    "status": "pass"
+  },
+  "test-version": {
+    "rc": 0,
+    "seconds": 0.0,
+    "status": "pass"
+  }
+}
