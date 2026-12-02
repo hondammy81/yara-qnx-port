@@ -1,0 +1,1 @@
+an ordinary file that happens to contain QNX-YARA-PORT-PROOF-STRING inside it
