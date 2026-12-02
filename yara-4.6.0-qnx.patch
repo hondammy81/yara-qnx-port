@@ -1,0 +1,20 @@
+diff --git a/libyara/filemap.c b/libyara/filemap.c
+index 5327b15..6f0a1fe 100644
+--- a/libyara/filemap.c
++++ b/libyara/filemap.c
+@@ -246,7 +246,15 @@ YR_API int yr_filemap_map_fd(
+       return ERROR_COULD_NOT_MAP_FILE;
+     }
+ 
++#if defined(__QNX__)
++    // QNX provides the POSIX.1-2001 spelling of this hint only.
++    posix_madvise(
++        (void*) pmapped_file->data,
++        pmapped_file->size,
++        POSIX_MADV_SEQUENTIAL);
++#else
+     madvise((void*) pmapped_file->data, pmapped_file->size, MADV_SEQUENTIAL);
++#endif
+   }
+   else
+   {
