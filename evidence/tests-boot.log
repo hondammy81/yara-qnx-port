@@ -1,0 +1,147 @@
+---> Mounting file systems
+Path=0 - Intel 82371SB
+ target=0 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+
+ target=1 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+
+Path=1 - Intel 82371SB
+ target=0 lun=0            CD-ROM(5) - QEMU     QEMU DVD-ROM     Rev: 2.5+
+---> Mounting file systems
+---> Starting Networking
+if_up: tries exhausted
+ifconfig: interface vtnet0 does not exist
+no valid interfaces found
+---> Starting sshd
+Memory fault (core dumped) 
+---> Starting misc
+
+To exit QEMU, type <ctrl>a x
+
+[?7hProcess count:21
+Startup completeecho SLICE3-READY
+SLICE3-READY
+# 
+# uname -a
+QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+# 
+# mount -t dos /dev/hd1 /transfer 2>&1; echo MOUNT_RC=$?
+MOUNT_RC=0
+# 
+# ls /transfer
+bin  tests
+# 
+# mkdir /data/yt 2>/dev/null; cp -r /transfer/bin /data/yt/bin && cp -r /transfer/tests /data/yt/tests && chmod +x /data/yt/bin/* && echo STAGE_OK
+STAGE_OK
+# 
+# ls /data/yt/bin | wc -l; ls /data/yt/tests/data | head -3
+17
+05cd06e6a202e12be22a02700ed6f1604e803ca8867277d852e8971efded0650
+079a472d22290a94ebb212aa8015cdc8dd28a968c6b4d3b88acdd58ce2d3b885
+079a472d22290a94ebb212aa8015cdc8dd28a968c6b4d3b88acdd58ce2d3b885.upx
+# 
+# cd /data/yt
+# 
+# export TOP_SRCDIR=/data/yt
+# 
+# export TOP_BUILDDIR=/data/yt
+# 
+# ./bin/test-arena; echo TEST_RC=$?
+TEST_RC=0
+# 
+# ./bin/test-alignment; echo TEST_RC=$?
+sizeof(YR_SUMMARY) = 12 ...ok
+offsetof(YR_SUMMARY, num_rules) = 0 ...ok
+offsetof(YR_SUMMARY, num_strings) = 4 ...ok
+offsetof(YR_SUMMARY, num_namespaces) = 8 ...ok
+sizeof(SIZED_STRING) = 9 ...ok
+offsetof(SIZED_STRING, flags) = 4 ...ok
+offsetof(SIZED_STRING, c_string) = 8 ...ok
+sizeof(YR_NAMESPACE) = 16 ...ok
+offsetof(YR_NAMESPACE, name) = 0 ...ok
+offsetof(YR_NAMESPACE, idx) = 8 ...ok
+sizeof(YR_META) = 32 ...ok
+offsetof(YR_META, identifier) = 0 ...ok
+offsetof(YR_META, string) = 8 ...ok
+offsetof(YR_META, integer) = 16 ...ok
+offsetof(YR_META, type) = 24 ...ok
+offsetof(YR_META, flags) = 28 ...ok
+sizeof(YR_STRING) = 56 ...ok
+offsetof(YR_STRING, flags) = 0 ...ok
+offsetof(YR_STRING, idx) = 4 ...ok
+offsetof(YR_STRING, fixed_offset) = 8 ...ok
+offsetof(YR_STRING, rule_idx) = 16 ...ok
+offsetof(YR_STRING, length) = 20 ...ok
+offsetof(YR_STRING, string) = 24 ...ok
+offsetof(YR_STRING, chained_to) = 32 ...ok
+offsetof(YR_STRING, chain_gap_min) = 40 ...ok
+offsetof(YR_STRING, chain_gap_max) = 44 ...ok
+offsetof(YR_STRING, identifier) = 48 ...ok
+sizeof(YR_RULE) = 56 ...ok
+offsetof(YR_RULE, flags) = 0 ...ok
+offsetof(YR_RULE, num_atoms) = 4 ...ok
+offsetof(YR_RULE, required_strings) = 8 ...ok
+offsetof(YR_RULE, identifier) = 16 ...ok
+offsetof(YR_RULE, tags) = 24 ...ok
+offsetof(YR_RULE, metas) = 32 ...ok
+offsetof(YR_RULE, strings) = 40 ...ok
+offsetof(YR_RULE, ns) = 48 ...ok
+sizeof(YR_EXTERNAL_VARIABLE) = 24 ...ok
+offsetof(YR_EXTERNAL_VARIABLE, value.i) = 8 ...ok
+offsetof(YR_EXTERNAL_VARIABLE, value.f) = 8 ...ok
+offsetof(YR_EXTERNAL_VARIABLE, value.s) = 8 ...ok
+offsetof(YR_EXTERNAL_VARIABLE, identifier) = 16 ...ok
+sizeof(YR_AC_MATCH) = 40 ...ok
+offsetof(YR_AC_MATCH, string) = 0 ...ok
+offsetof(YR_AC_MATCH, forward_code) = 8 ...ok
+offsetof(YR_AC_MATCH, backward_code) = 16 ...ok
+offsetof(YR_AC_MATCH, next) = 24 ...ok
+offsetof(YR_AC_MATCH, backtrack) = 32 ...ok
+TEST_RC=0
+# 
+# ./bin/test-atoms; echo TEST_RC=$?
+TEST_RC=0
+# 
+# ./bin/test-api; echo TEST_RC=$?
+TEST_RC=0
+# 
+# ./bin/test-rules; echo TEST_RC=$?
+--- PASS 1 ---
+--- PASS 2 ---
+--- PASS 3 ---
+TEST_RC=0
+# 
+# ./bin/test-pe; echo TEST_RC=$?
+TEST_RC=0
+# 
+# ./bin/test-elf; echo TEST_RC=$?
+TEST_RC=0
+# 
+# ./bin/test-version; echo TEST_RC=$?
+TEST_RC=0
+# 
+# ./bin/test-bitmask; echo TEST_RC=$?
+TEST_RC=0
+# 
+# ./bin/test-math; echo TEST_RC=$?
+TEST_RC=0
+# 
+# ./bin/test-stack; echo TEST_RC=$?
+TEST_RC=0
+# 
+# ./bin/test-re-split; echo TEST_RC=$?
+TEST_RC=0
+# 
+# ./bin/test-async; echo TEST_RC=$?
+TEST_RC=0
+# 
+# ./bin/test-iterators; echo TEST_RC=$?
+TEST_RC=0
+# 
+# ./bin/test-exec; echo TEST_RC=$?
+TEST_RC=0
+# 
+# ./bin/test-string; echo TEST_RC=$?
+TEST_RC=0
+# 
+# ./bin/test-dotnet; echo TEST_RC=$?
+TEST_RC=0
+# 
